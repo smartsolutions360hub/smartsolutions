@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Solutions — useful software, tools and digital solutions.">
+  <meta name="theme-color" content="#e21b2d">
+  <title>Smart Solutions | Software & Digital Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> Smart digital solutions for smarter work</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Smart Solutions home">
+        <span class="brand-mark" id="brandMark"><i class="fa-solid fa-bolt"></i></span>
+        <span class="brand-name"><b>SMART</b> <strong>SOLUTIONS</strong></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+      <nav id="mainNav">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#tools">Software / Tools</a>
+        <a class="nav-link" href="#feedback">Feedback</a>
+        <button class="nav-admin" id="openAdmin"><i class="fa-solid fa-lock"></i> Admin Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" id="heroMedia"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="eyebrow"><span></span> SIMPLE • SMART • EFFECTIVE</div>
+        <h1 id="heroTitle">Technology that<br><em>moves you forward.</em></h1>
+        <p id="heroDescription">Discover practical software and digital tools designed to make your everyday work easier.</p>
+        <div class="hero-actions">
+          <a href="#tools" class="btn btn-primary">Explore Tools <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#feedback" class="btn btn-outline">Contact / Feedback</a>
+        </div>
+        <div class="hero-note"><i class="fa-solid fa-circle-check"></i> Easy access · Helpful tools · Smart value</div>
+      </div>
+      <div class="hero-controls"><button id="prevSlide" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><span id="slideCount">01 / 01</span><button id="nextSlide" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><i class="fa-solid fa-laptop-code"></i><span>Useful Digital Tools</span></div>
+      <div><i class="fa-solid fa-bolt"></i><span>Simple Experience</span></div>
+      <div><i class="fa-solid fa-headset"></i><span>Customer Feedback</span></div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="section-heading">
+        <div><div class="section-kicker">OUR COLLECTION</div><h2>Software <span>&amp; Tools</span></h2><p>Explore our available digital products and choose what works for you.</p></div>
+        <div class="product-count" id="productCount">0 PRODUCTS</div>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="empty-state"><i class="fa-solid fa-box-open"></i><h3>Products are coming soon</h3><p>Please check back later.</p></div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="how-inner">
+        <div><div class="section-kicker light">QUICK &amp; SIMPLE</div><h2>Get your tool in<br><span>three easy steps.</span></h2></div>
+        <div class="steps">
+          <div class="step"><b>01</b><div><strong>Choose a product</strong><p>Browse the available software and tools.</p></div></div>
+          <div class="step"><b>02</b><div><strong>Complete payment</strong><p>Scan the payment QR and submit your transaction reference.</p></div></div>
+          <div class="step"><b>03</b><div><strong>Get your download</strong><p>After payment verification, check your order using your order code.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feedback-section" id="feedback">
+      <div class="feedback-copy"><div class="section-kicker">WE VALUE YOUR VOICE</div><h2>Share your <span>feedback.</span></h2><p>Your suggestions help us improve our products and service. Tell us about your experience.</p>
+        <div class="contact-mini"><span><i class="fa-regular fa-message"></i></span><div><b>We are listening</b><small>Send us your thoughts or suggestions.</small></div></div>
+      </div>
+      <form class="feedback-form" id="feedbackForm">
+        <h3>Share Your Feedback</h3>
+        <label for="fbName">Your Name <sup>*</sup></label><input id="fbName" name="name" required maxlength="100" placeholder="Enter your name">
+        <label for="fbPhone">Cell <sup>*</sup></label><div class="phone-field"><span>+91</span><input id="fbPhone" name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number"></div>
+        <label for="fbEmail">Email <small>(Optional)</small></label><input id="fbEmail" name="email" type="email" maxlength="150" placeholder="you@example.com">
+        <label for="fbMessage">Write Your Feedback <sup>*</sup></label><textarea id="fbMessage" name="message" rows="4" maxlength="2000" required placeholder="Write your feedback here..."></textarea>
+        <button class="btn btn-primary submit-btn" type="submit">Submit Feedback <i class="fa-solid fa-paper-plane"></i></button>
+        <p class="form-message" id="feedbackMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="order-check">
+      <div><div class="section-kicker light">PURCHASE SUPPORT</div><h2>Already placed an order?</h2><p>Enter the order code shown after submitting your payment details.</p></div>
+      <form id="orderCheckForm"><input id="checkOrderCode" placeholder="Your order code" required aria-label="Order code"><button class="btn btn-primary" type="submit">Check Order <i class="fa-solid fa-arrow-right"></i></button></form>
+      <div class="order-result" id="orderResult" role="status"></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span class="brand-name"><b>SMART</b> <strong>SOLUTIONS</strong></span></a><p>© <span id="year"></span> Smart Solutions. All rights reserved.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+
+  <!-- Purchase modal -->
+  <div class="modal" id="purchaseModal" aria-hidden="true"><div class="modal-backdrop" data-close="purchaseModal"></div><div class="modal-card purchase-card" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+    <button class="modal-close" data-close="purchaseModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-kicker">SECURE ORDER REQUEST</div><h2 id="purchaseTitle">Purchase product</h2><p class="modal-sub" id="purchaseProductName"></p>
+    <div class="pay-box"><div id="paymentQrWrap"><div class="qr-placeholder"><i class="fa-solid fa-qrcode"></i><span>Payment QR not uploaded yet</span></div></div><div><b>Pay using the QR code</b><p>Complete your payment using your preferred UPI app. Your order will be reviewed by the administrator.</p></div></div>
+    <form id="purchaseForm"><input type="hidden" id="purchaseProductId"><label>Your Name *</label><input id="buyerName" required maxlength="100" placeholder="Full name"><label>Mobile Number *</label><input id="buyerPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"><label>Email (optional)</label><input id="buyerEmail" type="email" maxlength="150" placeholder="Email address"><label>Transaction Reference / UTR *</label><input id="buyerUtr" required maxlength="100" placeholder="Enter payment reference"><button class="btn btn-primary submit-btn" type="submit">Submit Order Details <i class="fa-solid fa-arrow-right"></i></button><p class="form-message" id="purchaseMessage" role="status"></p></form>
+  </div></div>
+
+  <!-- Admin modal -->
+  <div class="modal" id="adminModal" aria-hidden="true"><div class="modal-backdrop" data-close="adminModal"></div><div class="modal-card admin-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button class="modal-close" data-close="adminModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-kicker">SITE MANAGEMENT</div><h2 id="adminTitle">Admin Login</h2>
+    <form id="adminLoginForm" class="admin-login"><label>Email / Admin ID</label><input id="adminEmail" type="email" required placeholder="Admin email"><label>Password</label><input id="adminPassword" type="password" required placeholder="Password"><button class="btn btn-primary submit-btn">Login to Dashboard</button><p class="form-message" id="loginMessage"></p><small>Admin accounts are created securely in Supabase Authentication. Do not put passwords in config.js.</small></form>
+    <div id="adminDashboard" hidden>
+      <div class="admin-top"><div><b>Website Dashboard</b><small id="adminUser"></small></div><button class="btn btn-dark btn-small" id="adminLogout">Logout</button></div>
+      <div class="admin-tabs"><button class="admin-tab selected" data-tab="content">Website Content</button><button class="admin-tab" data-tab="products">Products</button><button class="admin-tab" data-tab="orders">Orders</button><button class="admin-tab" data-tab="feedbacks">Feedback</button></div>
+      <div class="admin-panel" id="panel-content">
+        <h3>Brand &amp; Hero Content</h3>
+        <form id="settingsForm"><label>Website Name</label><input id="settingName" value="Smart Solutions"><label>Hero Headline</label><input id="settingHeadline" maxlength="150"><label>Hero Description</label><textarea id="settingDescription" rows="3" maxlength="500"></textarea><label>Upload Circular Logo (SVG / PNG / JPG)</label><input id="settingLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><label>Upload Payment QR (PNG / JPG)</label><input id="settingQr" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn btn-primary">Save Website Settings</button></form>
+        <hr><h3>Hero Slides</h3><form id="slideForm"><label>Slide image or video</label><input id="slideFile" type="file" accept="image/*,video/mp4,video/webm" required><label>Alt text / slide title</label><input id="slideTitle" maxlength="120" placeholder="Describe this slide"><button class="btn btn-dark">Upload Slide</button></form><div class="admin-list" id="slideAdminList"></div>
+      </div>
+      <div class="admin-panel" id="panel-products" hidden><h3>Add / Update Product</h3><form id="productForm"><input type="hidden" id="editProductId"><label>Product Name</label><input id="productName" required maxlength="150"><label>Description</label><textarea id="productDescription" rows="3" maxlength="700"></textarea><div class="two-fields"><div><label>Selling Price (₹)</label><input id="sellingPrice" type="number" min="0" step="0.01" required></div><div><label>Offer Price (₹)</label><input id="offerPrice" type="number" min="0" step="0.01"></div></div><label>Product Image</label><input id="productImage" type="file" accept="image/*"><label>Google Drive Download Link</label><input id="productDrive" type="url" placeholder="https://drive.google.com/..."><button class="btn btn-primary">Save Product</button><button class="btn btn-plain" type="button" id="resetProduct">Clear Form</button></form><div class="admin-list" id="productAdminList"></div></div>
+      <div class="admin-panel" id="panel-orders" hidden><h3>Purchase Requests</h3><p class="admin-hint">Verify each payment independently before approving an order. Approval makes its download link available to the customer order-check screen.</p><div class="admin-list" id="orderAdminList"></div></div>
+      <div class="admin-panel" id="panel-feedbacks" hidden><h3>Customer Feedback</h3><div class="admin-list" id="feedbackAdminList"></div></div>
+      <p class="form-message" id="adminMessage" role="status"></p>
+    </div>
+  </div></div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
